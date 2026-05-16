@@ -1,0 +1,25 @@
+{
+  // Extends the project tsconfig so compiler options stay in sync,
+  // but restricts the file set to src/ only.
+  //
+  // Why a separate file instead of editing tsconfig.json?
+  //   tsconfig.json includes ".next/types/**/*.ts" so the editor and
+  //   `next build` get App Router route-level type validation when .next/
+  //   has been generated.  That glob is irrelevant — and can cause
+  //   spurious failures — when run on a clean checkout that has never
+  //   executed `next build` or `next dev`.
+  //
+  //   This config is only used by `npm run type-check` and CI.
+  //   It never needs the generated .next/ artifacts.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Disable incremental mode: this config is for checking only,
+    // not for caching build state. Avoids writing a stale .tsbuildinfo
+    // alongside the source tree.
+    "incremental": false
+  },
+  // Only compile source files. Explicitly excludes .next/ so the
+  // **/*.ts glob in the base include cannot reach generated artifacts.
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", ".next"]
+}
